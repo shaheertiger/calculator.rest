@@ -1,5 +1,6 @@
 # After a production deploy, submit scripts/indexnow-release.txt to IndexNow, but only if that file changed in
-# the deployed commit. Ordinary deploys submit nothing: no mass resubmits.
+# the deployed commit. Ordinary deploys submit nothing: no mass resubmits. Every deploy also submits the URLs it
+# removed (404/301/noindex now), so Bing stops recrawling dead links (Dec 3, 2026).
 name: IndexNow
 on: deployment_status
 jobs:
